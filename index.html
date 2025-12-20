@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Clínica Popular Sonricenter CA - Tu sonrisa es nuestra prioridad. Servicios dentales de calidad en La Victoria, Estado Aragua.">
+    <title>Sonricenter - Clínica Dental Popular</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Outfit:wght@400;600;700&family=Rajdhani:wght@600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo"> 
+                    <img src="images/logo_sonricenter.png" alt="Sonricenter - Clínica Dental Popular">
+                    <h2><span class="brand-name">SonriCenter</span></h2>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li>
+                        <a href="#inicio">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                            Inicio
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#servicios">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                            Servicios
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#especialistas">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            Especialistas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#testimonios">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            Testimonios
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contacto">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            Contacto
+                        </a>
+                    </li>
+                </ul>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <!-- <h1>Clínica Popular Sonricenter C.A</h1> -->
+                <img src="images/logo_sonricenter.png" class="hero-logo" alt="Sonricenter - Clínica Dental Popular">
+                <!-- <h2><span class="brand-name">SonriCenter</span></h2> -->
+                <h2 class="hero-title">Tu sonrisa es nuestra prioridad</h2>
+                <p class="hero-subtitle">Más de 15 años transformando sonrisas en La Victoria con tecnología de vanguardia y atención personalizada</p>
+                <div class="trust-badges">
+                    <div class="badge">
+                        <span class="badge-icon">🏆</span>
+                        <span class="badge-text">+15 Años de Experiencia</span>
+                    </div>
+                    <div class="badge">
+                        <span class="badge-icon">👨‍⚕️</span>
+                        <span class="badge-text">Especialistas Certificados</span>
+                    </div>
+                    <div class="badge">
+                        <span class="badge-icon">⭐</span>
+                        <span class="badge-text">Miles de Pacientes Satisfechos</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#contacto" class="btn btn-primary">Agendar Cita Ahora</a>
+                    <a href="#servicios" class="btn btn-secondary">Ver Servicios</a>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="hero-scroll">
+            <span>Desliza</span>
+            <div class="scroll-indicator"></div>
+        </div> -->
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <p class="section-subtitle">Ofrecemos una amplia gama de tratamientos dentales para toda la familia</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/odontologia_general_1765849260448.png" alt="Odontología General e Infantil">
+                    </div>
+                    <h3>Odontología General e Infantil</h3>
+                    <p>Atención dental completa para toda la familia, desde los más pequeños hasta adultos</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/odontologia_estetica_1765849273862.png" alt="Odontología Estética">
+                    </div>
+                    <h3>Odontología Estética</h3>
+                    <p>Mejora la apariencia de tu sonrisa con tratamientos estéticos modernos</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/ortodoncia_1765849287473.png" alt="Ortodoncia">
+                    </div>
+                    <h3>Ortodoncia</h3>
+                    <p>Brackets y tratamientos para alinear perfectamente tus dientes</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/protesis_dentales_v2_1765849354085.png" alt="Prótesis Dentales">
+                    </div>
+                    <h3>Prótesis Dentales</h3>
+                    <p>Soluciones para reemplazar dientes perdidos y restaurar tu sonrisa</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/endodoncia_1765849303609.png" alt="Endodoncia">
+                    </div>
+                    <h3>Endodoncia</h3>
+                    <p>Tratamiento de conducto para salvar dientes dañados o infectados</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/exodoncias_1765849316896.png" alt="Exodoncias">
+                    </div>
+                    <h3>Exodoncias</h3>
+                    <p>Extracciones simples y quirúrgicas realizadas con cuidado profesional</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/periodoncia_v2_1765849367456.png" alt="Periodoncia">
+                    </div>
+                    <h3>Periodoncia</h3>
+                    <p>Tratamiento especializado de encías y tejidos de soporte dental</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/limpieza_dental_1765849330983.png" alt="Limpieza Dental">
+                    </div>
+                    <h3>Limpieza Dental</h3>
+                    <p>Profilaxis profesional para mantener tu sonrisa saludable y brillante</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+                <p class="section-subtitle">Somos tu mejor opción para el cuidado dental en La Victoria</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">💎</div>
+                    <h3>Calidad Garantizada</h3>
+                    <p>Utilizamos materiales de primera calidad y técnicas avanzadas para resultados duraderos</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">💰</div>
+                    <h3>Precios Accesibles</h3>
+                    <p>Planes de pago flexibles y precios justos para que todos puedan acceder a salud dental</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🏥</div>
+                    <h3>Tecnología Moderna</h3>
+                    <p>Equipos de última generación para diagnósticos precisos y tratamientos efectivos</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">❤️</div>
+                    <h3>Atención Personalizada</h3>
+                    <p>Cada paciente es único y merece un plan de tratamiento diseñado especialmente para él</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialists Section -->
+    <section class="specialists" id="especialistas">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestros Especialistas</h2>
+                <p class="section-subtitle">Profesionales altamente capacitados dedicados a tu salud bucal</p>
+            </div>
+            <div class="specialists-grid">
+                <div class="specialist-card">
+                    <div class="specialist-image">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop" alt="Especialista en Odontología General">
+                    </div>
+                    <div class="specialist-info">
+                        <h3 class="specialist-name">Dra. María González</h3>
+                        <p class="specialist-title">Odontóloga General</p>
+                        <p class="specialist-description">Especialista en odontología general con más de 12 años de experiencia en tratamientos preventivos y restaurativos.</p>
+                        <div class="specialist-credentials">
+                            <span class="credential-badge">Odontología General</span>
+                            <span class="credential-badge">Estética Dental</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="specialist-card">
+                    <div class="specialist-image">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop" alt="Especialista en Ortodoncia">
+                    </div>
+                    <div class="specialist-info">
+                        <h3 class="specialist-name">Dr. Carlos Ramírez</h3>
+                        <p class="specialist-title">Ortodoncista</p>
+                        <p class="specialist-description">Experto en ortodoncia con certificación internacional, especializado en brackets y alineadores invisibles.</p>
+                        <div class="specialist-credentials">
+                            <span class="credential-badge">Ortodoncia</span>
+                            <span class="credential-badge">Alineadores</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="specialist-card">
+                    <div class="specialist-image">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop" alt="Especialista en Endodoncia">
+                    </div>
+                    <div class="specialist-info">
+                        <h3 class="specialist-name">Dra. Ana Martínez</h3>
+                        <p class="specialist-title">Endodoncista</p>
+                        <p class="specialist-description">Especialista en endodoncia y tratamientos de conducto con técnicas mínimamente invasivas.</p>
+                        <div class="specialist-credentials">
+                            <span class="credential-badge">Endodoncia</span>
+                            <span class="credential-badge">Cirugía</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Años de Experiencia</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="5000">0</div>
+                    <div class="stat-label">Pacientes Atendidos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="15000">0</div>
+                    <div class="stat-label">Tratamientos Realizados</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label">% Satisfacción</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Lo Que Dicen Nuestros Pacientes</h2>
+                <p class="section-subtitle">Testimonios reales de personas que confiaron en nosotros</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Excelente atención desde la recepción hasta el consultorio. La Dra. María es muy profesional y me explicó todo el procedimiento. Mi sonrisa quedó perfecta!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LC</div>
+                        <div class="author-info">
+                            <h4>Laura Contreras</h4>
+                            <p>Paciente de Estética Dental</p>
+                            <div class="testimonial-rating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Llevé a mis hijos y quedé impresionada con la paciencia y el trato que recibieron. Ahora van felices al dentista. Totalmente recomendado!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MR</div>
+                        <div class="author-info">
+                            <h4>María Rodríguez</h4>
+                            <p>Madre de 2 niños</p>
+                            <div class="testimonial-rating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Después de años con miedo al dentista, encontré en Sonricenter un lugar donde me siento cómodo. El Dr. Carlos hizo un trabajo increíble con mi ortodoncia.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JS</div>
+                        <div class="author-info">
+                            <h4>José Sánchez</h4>
+                            <p>Paciente de Ortodoncia</p>
+                            <div class="testimonial-rating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Preguntas Frecuentes</h2>
+                <p class="section-subtitle">Resolvemos tus dudas más comunes</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        ¿Aceptan seguros dentales?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Sí, trabajamos con los principales seguros dentales. Contáctanos para verificar si aceptamos tu seguro específico.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        ¿Ofrecen planes de pago?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Absolutamente. Tenemos planes de pago flexibles para que puedas acceder a los tratamientos que necesitas sin comprometer tu presupuesto.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        ¿Cuánto dura una limpieza dental?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Una limpieza dental profesional típicamente dura entre 30 y 60 minutos, dependiendo del estado de tu salud bucal.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        ¿Es doloroso un tratamiento de conducto?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Con las técnicas modernas y anestesia adecuada, el tratamiento de conducto es prácticamente indoloro. Nuestros especialistas se aseguran de tu comodidad durante todo el procedimiento.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        ¿Cuánto tiempo dura un tratamiento de ortodoncia?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            La duración varía según cada caso, pero generalmente oscila entre 12 y 24 meses. En tu primera consulta, nuestro ortodoncista te dará un estimado personalizado.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Sobre Nosotros</h2>
+                    <p>En <strong>Clínica Popular Sonricenter CA</strong>, nos dedicamos a brindar servicios dentales de la más alta calidad a precios accesibles para toda la familia.</p>
+                    <p>Nuestro equipo de profesionales altamente capacitados utiliza tecnología de vanguardia para garantizar tratamientos efectivos y cómodos.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>Profesionales Certificados</h4>
+                                <p>Equipo con amplia experiencia</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>Tecnología Moderna</h4>
+                                <p>Equipos de última generación</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>Precios Accesibles</h4>
+                                <p>Calidad al alcance de todos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&h=600&fit=crop" alt="Clínica Sonricenter">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contáctanos</h2>
+                <p class="section-subtitle">Estamos aquí para atenderte</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>Ubicación</h3>
+                    <p>Calle Andres Bello, C.C La Estancia<br>Piso 1 Local 24<br>Diagonal C.C Palma Center<br>La Victoria, Estado Aragua</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <h3>Teléfonos</h3>
+                    <p>
+                        <a href="tel:+582449895075">(0244) 989.50.75</a><br>
+                        <a href="tel:+582444196374">(0244) 419.63.74</a>
+                    </p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="m2 7 10 7 10-7"/>
+                        </svg>
+                    </div>
+                    <h3>Redes Sociales</h3>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/sonricenter/" target="_blank" rel="noopener noreferrer" class="social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="white" stroke-width="2"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/>
+                            </svg>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map Section -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d981.6116650803307!2d-67.33583867152052!3d10.225513599365613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c2a9e7d21317bb9%3A0x3c08a81e0ce1305f!2sClinica%20Popular%20Sonricente%20C.A!5e0!3m2!1sen!2sve!4v1766198073836!5m2!1sen!2sve" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            
+            <div class="cta-section">
+                <h3>¿Listo para tu próxima cita?</h3>
+                <p>Contáctanos hoy y agenda tu consulta</p>
+                <a href="tel:+582449895075" class="btn btn-primary btn-large">Llamar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sonricenter</h3>
+                    <p>Clínica Popular Sonricenter CA</p>
+                    <p>Tu sonrisa es nuestra prioridad</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horario</h4>
+                    <p>Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+                    <p>Sábados: 9:00 AM - 2:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Tel: (0244) 989.50.75 / 419.63.74</p>
+                    <p>La Victoria, Edo. Aragua</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sonricenter. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/582449895075?text=Hola,%20me%20gustaría%20agendar%20una%20cita" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
