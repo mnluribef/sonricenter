@@ -217,16 +217,15 @@ body {
 
 .hero-title {
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
     font-weight: 800;
     margin-bottom: 1.5rem;
-    line-height: 1.2;
+    line-height: 1.3;
     text-shadow: 
         0 2px 4px rgba(0, 0, 0, 0.5),
         0 4px 8px rgba(0, 0, 0, 0.4),
         0 8px 16px rgba(0, 0, 0, 0.3),
         0 0 40px rgba(0, 0, 0, 0.2);
-    white-space: nowrap;
 }
 
 .hero-subtitle {
@@ -345,11 +344,10 @@ body {
 
 .section-title {
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(1.75rem, 4vw, 3rem);
     font-weight: 700;
     margin-bottom: 1rem;
     color: var(--text-dark);
-    white-space: nowrap;
 }
 
 .section-subtitle {
@@ -749,7 +747,31 @@ a.service-card:hover .service-link-btn {
 }
 
 /* Responsive Design */
+@media (max-width: 968px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    
+    .trust-badges {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .badge {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
+
 @media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
     .nav-links {
         position: fixed;
         top: 70px;
@@ -760,6 +782,7 @@ a.service-card:hover .service-link-btn {
         padding: 2rem;
         box-shadow: var(--shadow-md);
         transition: var(--transition);
+        gap: 1rem;
     }
 
     .nav-links.active {
@@ -781,6 +804,14 @@ a.service-card:hover .service-link-btn {
     .mobile-toggle.active span:nth-child(3) {
         transform: rotate(-45deg) translate(7px, -7px);
     }
+    
+    .logo img {
+        height: 40px;
+    }
+    
+    .logo h2 {
+        font-size: 1.4rem;
+    }
 
     .about-content {
         grid-template-columns: 1fr;
@@ -789,26 +820,147 @@ a.service-card:hover .service-link-btn {
     .about-image {
         order: -1;
     }
+    
+    .hero {
+        min-height: 85vh;
+        padding-top: 70px;
+    }
+    
+    .hero-content {
+        padding: 2rem 1rem;
+    }
+    
+    .hero-logo {
+        max-width: 220px;
+        margin-bottom: 1.5rem;
+    }
 
     .hero-buttons {
         flex-direction: column;
         align-items: center;
+        gap: 0.75rem;
     }
 
     .btn {
         width: 100%;
         max-width: 300px;
         text-align: center;
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+    }
+    
+    .btn-large {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+    }
+    
+    .trust-badges {
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .badge {
+        justify-content: center;
+        padding: 0.6rem 1rem;
+    }
+    
+    .badge-text {
+        font-size: 0.85rem;
+    }
+    
+    .section-title {
+        font-size: clamp(1.5rem, 6vw, 2.5rem);
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .services {
+        padding: 4rem 0;
+    }
+    
+    .why-choose,
+    .specialists,
+    .testimonials,
+    .faq,
+    .about,
+    .contact {
+        padding: 4rem 0;
+    }
+    
+    .section-header {
+        margin-bottom: 2.5rem;
     }
 }
 
 @media (max-width: 480px) {
+    .container {
+        padding: 0 0.75rem;
+    }
+    
     .services-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
 
     .contact-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .service-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .hero-title {
+        font-size: clamp(1.5rem, 8vw, 2.5rem);
+    }
+    
+    .hero-subtitle {
+        font-size: clamp(1rem, 4vw, 1.3rem);
+    }
+    
+    .hero-logo {
+        max-width: 180px;
+    }
+    
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.95rem;
+    }
+    
+    .section-title {
+        font-size: clamp(1.4rem, 7vw, 2rem);
+    }
+    
+    .faq-question {
+        padding: 1.2rem 1.5rem;
+        font-size: 1.05rem;
+    }
+    
+    .faq-answer-content {
+        padding: 0 1.5rem 1.2rem;
+    }
+    
+    .contact-card,
+    .why-card,
+    .offering-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .whatsapp-float svg {
+        width: 28px;
+        height: 28px;
     }
 }
 
@@ -1249,6 +1401,7 @@ a.service-card:hover .service-link-btn {
 @media (max-width: 768px) {
     .specialists-grid {
         grid-template-columns: 1fr;
+        gap: 2rem;
     }
     
     .specialist-image {
@@ -1262,10 +1415,12 @@ a.service-card:hover .service-link-btn {
     
     .testimonials-grid {
         grid-template-columns: 1fr;
+        gap: 2rem;
     }
     
     .why-grid {
         grid-template-columns: 1fr;
+        gap: 2rem;
     }
     
     .stats-grid {
@@ -1273,11 +1428,24 @@ a.service-card:hover .service-link-btn {
         gap: 2rem;
     }
     
+    .stat-number {
+        font-size: clamp(2.5rem, 8vw, 3.5rem);
+    }
+    
+    .stat-label {
+        font-size: 1rem;
+    }
+    
     .whatsapp-float {
         bottom: 20px;
         right: 20px;
         width: 55px;
         height: 55px;
+    }
+    
+    .offerings-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
     }
 }
 
@@ -1561,42 +1729,59 @@ a.service-card:hover .service-link-btn {
 @media (max-width: 768px) {
     .service-intro {
         grid-template-columns: 1fr;
+        gap: 2.5rem;
     }
     
     .service-intro-image {
         order: -1;
     }
     
+    .service-intro-image img {
+        height: 300px;
+    }
+    
+    .service-hero {
+        min-height: 60vh;
+        padding-top: 90px;
+        padding-bottom: 3rem;
+    }
+    
     .service-hero-cta {
         flex-direction: column;
         align-items: center;
+        gap: 1rem;
     }
     
     .service-hero-cta .btn {
         width: 100%;
-        max-width: 350px;
+        max-width: 320px;
     }
     
     .cta-benefits-list {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
+        gap: 1rem;
     }
     
     .cta-buttons {
         flex-direction: column;
         align-items: center;
+        gap: 1rem;
     }
     
     .cta-buttons .btn {
         width: 100%;
-        max-width: 350px;
+        max-width: 320px;
     }
     
     .benefit-item {
-        padding-left: 4rem;
+        padding-left: 3.5rem;
+        padding: 1.5rem;
+        padding-left: 3.5rem;
     }
     
     .benefit-number {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
+        top: 1.2rem;
     }
     
     .benefits-grid {
@@ -1607,10 +1792,33 @@ a.service-card:hover .service-link-btn {
 @media (max-width: 480px) {
     .benefits-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .benefit-item {
+        padding: 1.2rem;
+        padding-left: 3rem;
+    }
+    
+    .benefit-number {
+        font-size: 2rem;
+        top: 1rem;
     }
     
     .cta-benefits-list {
         grid-template-columns: 1fr;
+    }
+    
+    .service-details,
+    .service-offerings,
+    .service-benefits,
+    .service-cta,
+    .service-faq {
+        padding: 4rem 0;
+    }
+    
+    .service-intro-text p {
+        font-size: 1.05rem;
     }
 }
 
