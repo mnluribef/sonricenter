@@ -1,99 +1,42 @@
-// Mobile Menu Toggle
-const mobileToggle = document.getElementById('mobileToggle');
-const navLinks = document.getElementById('navLinks');
+/**
+ * Sonricenter Landing Page - Optimized JavaScript
+ * Performance-focused implementation with minimal DOM queries and efficient event handling
+ */
 
-mobileToggle.addEventListener('click', () => {
-    mobileToggle.classList.toggle('active');
-    navLinks.classList.toggle('active');
-});
+// ============================================================================
+// UTILITY FUNCTIONS
+// ============================================================================
 
-// Close mobile menu when clicking on a link
-navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        mobileToggle.classList.remove('active');
-        navLinks.classList.remove('active');
-    });
-});
-
-// Navbar scroll effect
-const navbar = document.getElementById('navbar');
-let lastScroll = 0;
-
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-    
-    lastScroll = currentScroll;
-});
-
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        
-        if (target) {
-            const offsetTop = target.offsetTop - 80;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
+/**
+ * Throttle function - Limits execution to once per specified time
+ * Perfect for scroll events (maintains consistent frame rate)
+ */
+function throttle(func, limit) {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
         }
-    });
-});
+    };
+}
 
-// Intersection Observer for fade-in animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+/**
+ * Debounce function - Delays execution until after specified time of inactivity
+ * Perfect for resize events
+ */
+function debounce(func, wait) {
+    let timeout;
+    return function(...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(this, args), wait);
+    };
+}
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, observerOptions);
-
-// Observe all elements with fade-in class
-document.querySelectorAll('.fade-in').forEach(el => {
-    observer.observe(el);
-});
-
-// Observe service cards for staggered animation
-const serviceCards = document.querySelectorAll('.service-card');
-const serviceObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-serviceCards.forEach(card => {
-    serviceObserver.observe(card);
-});
-
-// Add hover effect to contact cards
-const contactCards = document.querySelectorAll('.contact-card');
-contactCards.forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-10px) scale(1.02)';
-    });
-    
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0) scale(1)';
-    });
-});
-
-// Animate numbers on scroll (if you want to add statistics)
+/**
+ * Animate number counter with requestAnimationFrame
+ */
 function animateValue(element, start, end, duration) {
     let startTimestamp = null;
     const step = (timestamp) => {
@@ -107,93 +50,247 @@ function animateValue(element, start, end, duration) {
     window.requestAnimationFrame(step);
 }
 
-// Add loading animation
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
+// ============================================================================
+// DOM CACHE - Query once, use many times
+// ============================================================================
 
-// Performance optimization: Debounce scroll events
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
+const DOM = {
+    // Navigation
+    navbar: document.getElementById('navbar'),
+    mobileToggle: document.getElementById('mobileToggle'),
+    navLinks: document.getElementById('navLinks'),
+    navItems: document.querySelectorAll('.nav-links a'),
+    
+    // Sections
+    sections: document.querySelectorAll('section[id]'),
+    statsSection: document.querySelector('.stats'),
+    
+    // FAQ
+    faqContainer: document.querySelector('.faq-container'),
+    
+    // Animations
+    fadeInElements: document.querySelectorAll('.fade-in'),
+    serviceCards: document.querySelectorAll('.service-card'),
+    statNumbers: document.querySelectorAll('.stat-number')
+};
+
+// Cache section data to avoid layout recalculation
+let sectionData = [];
+let lastKnownScrollPosition = 0;
+let ticking = false;
+
+// ============================================================================
+// MOBILE NAVIGATION
+// ============================================================================
+
+if (DOM.mobileToggle && DOM.navLinks) {
+    // Toggle mobile menu
+    DOM.mobileToggle.addEventListener('click', () => {
+        DOM.mobileToggle.classList.toggle('active');
+        DOM.navLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking links - Event Delegation
+    DOM.navLinks.addEventListener('click', (e) => {
+        if (e.target.tagName === 'A') {
+            DOM.mobileToggle.classList.remove('active');
+            DOM.navLinks.classList.remove('active');
+        }
+    });
 }
 
-// Apply debounce to scroll handler
-const debouncedScroll = debounce(() => {
-    // Additional scroll handlers can go here
-}, 10);
+// ============================================================================
+// SMOOTH SCROLL FOR ANCHOR LINKS
+// ============================================================================
 
-window.addEventListener('scroll', debouncedScroll);
+document.addEventListener('click', (e) => {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    
+    e.preventDefault();
+    const targetId = anchor.getAttribute('href');
+    const target = document.querySelector(targetId);
+    
+    if (target) {
+        const offsetTop = target.offsetTop - 80;
+        window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+        });
+    }
+}, { passive: false }); // Not passive because we preventDefault
 
-// Add active state to navigation based on scroll position
-const sections = document.querySelectorAll('section[id]');
-const navItems = document.querySelectorAll('.nav-links a');
+// ============================================================================
+// CONSOLIDATED SCROLL HANDLER - Single optimized handler
+// ============================================================================
 
+function handleScroll() {
+    const scrollY = window.pageYOffset;
+    
+    // 1. Navbar scroll effect
+    if (DOM.navbar) {
+        if (scrollY > 100) {
+            DOM.navbar.classList.add('scrolled');
+        } else {
+            DOM.navbar.classList.remove('scrolled');
+        }
+    }
+    
+    // 2. Active navigation highlighting
+    if (sectionData.length > 0) {
+        let currentSection = '';
+        
+        for (let i = sectionData.length - 1; i >= 0; i--) {
+            if (scrollY >= sectionData[i].top - 200) {
+                currentSection = sectionData[i].id;
+                break;
+            }
+        }
+        
+        if (currentSection) {
+            DOM.navItems.forEach(item => {
+                const isActive = item.getAttribute('href') === `#${currentSection}`;
+                item.classList.toggle('active', isActive);
+            });
+        }
+    }
+}
+
+// Throttled scroll handler - 60fps (16ms)
+const throttledScroll = throttle(handleScroll, 16);
+
+// Single scroll event listener with passive option
 window.addEventListener('scroll', () => {
-    let current = '';
+    lastKnownScrollPosition = window.pageYOffset;
     
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= (sectionTop - 200)) {
-            current = section.getAttribute('id');
+    if (!ticking) {
+        window.requestAnimationFrame(() => {
+            throttledScroll();
+            ticking = false;
+        });
+        ticking = true;
+    }
+}, { passive: true });
+
+// ============================================================================
+// INTERSECTION OBSERVER - Unified observer for all animations
+// ============================================================================
+
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+let statsAnimated = false;
+
+const universalObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        
+        const target = entry.target;
+        
+        // Fade-in animations
+        if (target.classList.contains('fade-in')) {
+            target.classList.add('visible');
+            universalObserver.unobserve(target);
+        }
+        
+        // Service cards animation
+        if (target.classList.contains('service-card')) {
+            target.style.opacity = '1';
+            target.style.transform = 'translateY(0)';
+            universalObserver.unobserve(target);
+        }
+        
+        // Stats counter animation (only once)
+        if (target.classList.contains('stats') && !statsAnimated) {
+            statsAnimated = true;
+            animateStats();
+            universalObserver.unobserve(target);
         }
     });
-    
-    navItems.forEach(item => {
-        item.classList.remove('active');
-        if (item.getAttribute('href') === `#${current}`) {
-            item.classList.add('active');
+}, observerOptions);
+
+// Observe all elements
+DOM.fadeInElements.forEach(el => universalObserver.observe(el));
+DOM.serviceCards.forEach(card => universalObserver.observe(card));
+if (DOM.statsSection) {
+    universalObserver.observe(DOM.statsSection);
+}
+
+// ============================================================================
+// STATISTICS COUNTER
+// ============================================================================
+
+function animateStats() {
+    DOM.statNumbers.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-target'));
+        if (!isNaN(target)) {
+            animateValue(stat, 0, target, 2000);
         }
     });
-});
+}
 
-// FAQ Accordion
-const faqItems = document.querySelectorAll('.faq-item');
+// ============================================================================
+// FAQ ACCORDION - Event Delegation
+// ============================================================================
 
-faqItems.forEach(item => {
-    const question = item.querySelector('.faq-question');
-    
-    question.addEventListener('click', () => {
-        // Close other items
-        faqItems.forEach(otherItem => {
-            if (otherItem !== item && otherItem.classList.contains('active')) {
-                otherItem.classList.remove('active');
+if (DOM.faqContainer) {
+    DOM.faqContainer.addEventListener('click', (e) => {
+        const question = e.target.closest('.faq-question');
+        if (!question) return;
+        
+        const item = question.closest('.faq-item');
+        if (!item) return;
+        
+        const wasActive = item.classList.contains('active');
+        
+        // Close all other items
+        DOM.faqContainer.querySelectorAll('.faq-item.active').forEach(activeItem => {
+            if (activeItem !== item) {
+                activeItem.classList.remove('active');
             }
         });
         
         // Toggle current item
-        item.classList.toggle('active');
+        item.classList.toggle('active', !wasActive);
     });
-});
-
-// Statistics Counter Animation
-const statsSection = document.querySelector('.stats');
-let statsAnimated = false;
-
-const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting && !statsAnimated) {
-            statsAnimated = true;
-            const statNumbers = document.querySelectorAll('.stat-number');
-            
-            statNumbers.forEach(stat => {
-                const target = parseInt(stat.getAttribute('data-target'));
-                animateValue(stat, 0, target, 2000);
-            });
-        }
-    });
-}, { threshold: 0.3 });
-
-if (statsSection) {
-    statsObserver.observe(statsSection);
 }
 
-console.log('Sonricenter Landing Page loaded successfully! 🦷✨');
+// ============================================================================
+// INITIALIZATION
+// ============================================================================
+
+function init() {
+    // Cache section positions (recalculate on resize)
+    function cacheSectionData() {
+        sectionData = Array.from(DOM.sections).map(section => ({
+            element: section,
+            id: section.getAttribute('id'),
+            top: section.offsetTop,
+            height: section.clientHeight
+        }));
+    }
+    
+    cacheSectionData();
+    
+    // Recalculate on resize (debounced)
+    window.addEventListener('resize', debounce(() => {
+        cacheSectionData();
+    }, 250), { passive: true });
+    
+    // Initial scroll check
+    handleScroll();
+    
+    // Mark page as loaded
+    document.body.classList.add('loaded');
+    
+    console.log('🦷✨ Sonricenter loaded - Optimized & Ready!');
+}
+
+// Run initialization when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
