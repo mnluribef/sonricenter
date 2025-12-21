@@ -917,6 +917,7 @@ a.service-card:hover .service-link-btn {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center top;
     transition: var(--transition);
 }
 
@@ -1248,6 +1249,15 @@ a.service-card:hover .service-link-btn {
 @media (max-width: 768px) {
     .specialists-grid {
         grid-template-columns: 1fr;
+    }
+    
+    .specialist-image {
+        height: 280px;
+    }
+    
+    .specialist-image img {
+        object-fit: contain;
+        object-position: center center;
     }
     
     .testimonials-grid {
