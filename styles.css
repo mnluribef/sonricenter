@@ -1126,17 +1126,21 @@ a.service-card:hover .service-link-btn {
     color: white;
     position: relative;
     overflow: hidden;
+    contain: layout style paint;
 }
 
 .stats::before {
     content: '';
     position: absolute;
-    top: -50%;
-    right: -10%;
+    top: 0;
+    right: 0;
     width: 500px;
     height: 500px;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 50%;
+    transform: translate(10%, -50%);
+    will-change: transform;
+    pointer-events: none;
 }
 
 .stats-grid {
@@ -1660,17 +1664,23 @@ a.service-card:hover .service-link-btn {
     color: white;
     position: relative;
     overflow: hidden;
+    /* Performance optimization */
+    contain: layout style paint;
+    will-change: scroll-position;
 }
 
 .service-cta::before {
     content: '';
     position: absolute;
-    top: -50%;
-    right: -10%;
+    top: 0;
+    right: 0;
     width: 600px;
     height: 600px;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 50%;
+    transform: translate(10%, -50%);
+    will-change: transform;
+    pointer-events: none;
 }
 
 .cta-content {
