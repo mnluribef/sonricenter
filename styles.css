@@ -499,6 +499,7 @@ a.service-card:hover .service-link-btn {
     color: var(--text-light);
     margin-bottom: 1.5rem;
     line-height: 1.8;
+    text-align: justify;
 }
 
 .about-features {
@@ -1107,6 +1108,7 @@ a.service-card:hover .service-link-btn {
     color: var(--text-light);
     line-height: 1.7;
     margin-bottom: 1rem;
+    text-align: left;
 }
 
 .specialist-credentials {
@@ -1217,6 +1219,7 @@ a.service-card:hover .service-link-btn {
     margin-bottom: 1.5rem;
     position: relative;
     z-index: 1;
+    text-align: justify;
 }
 
 .testimonial-author {
