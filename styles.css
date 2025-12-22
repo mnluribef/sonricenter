@@ -350,6 +350,11 @@ body {
     color: var(--text-dark);
 }
 
+.section-title svg {
+    stroke: var(--primary-color);
+    filter: drop-shadow(0 2px 4px rgba(68, 172, 228, 0.3));
+}
+
 .section-subtitle {
     font-size: 1.2rem;
     color: var(--text-light);
@@ -1537,6 +1542,7 @@ a.service-card:hover .service-link-btn {
     color: var(--text-light);
     line-height: 1.9;
     margin-bottom: 1.5rem;
+    text-align: justify;
 }
 
 .service-intro-text strong {
@@ -1825,6 +1831,12 @@ a.service-card:hover .service-link-btn {
     .service-cta,
     .service-faq {
         padding: 4rem 0;
+    }
+    
+    .service-details .container,
+    .service-benefits .container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
     }
     
     .service-intro-text p {
