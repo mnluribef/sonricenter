@@ -1530,14 +1530,21 @@ a.service-card:hover .service-link-btn {
 }
 
 .service-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.service-intro h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.service-intro-content {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 4rem;
     align-items: center;
-}
-
-.service-intro-text h2 {
-    margin-bottom: 1.5rem;
 }
 
 .service-intro-text p {
