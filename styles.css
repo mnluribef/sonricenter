@@ -1471,7 +1471,7 @@ a.service-card:hover .service-link-btn {
 /* Service Detail Pages */
 .service-hero {
     position: relative;
-    min-height: 70vh;
+    min-height: 75vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1487,7 +1487,40 @@ a.service-card:hover .service-link-btn {
     right: 0;
     bottom: 0;
     background: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&h=1080&fit=crop&q=80') center/cover;
-    opacity: 0.15;
+    opacity: 0.30;
+}
+
+/* Service-specific hero backgrounds */
+.service-hero-overlay.limpieza-dental {
+    background: url('images/hero-limpieza-dental.webp') center/cover;
+}
+
+.service-hero-overlay.odontologia-general {
+    background: url('images/hero-odontologia-general.webp') center/cover;
+}
+
+.service-hero-overlay.endodoncia {
+    background: url('images/hero-endodoncia.webp') center/cover;
+}
+
+.service-hero-overlay.exodoncias {
+    background: url('images/hero-exodoncias.webp') center/cover;
+}
+
+.service-hero-overlay.protesis-dentales {
+    background: url('images/hero-protesis-dentales.webp') center/cover;
+}
+
+.service-hero-overlay.odontologia-estetica {
+    background: url('images/hero-odontologia-estetica.webp') center/cover;
+}
+
+.service-hero-overlay.ortodoncia {
+    background: url('images/hero-ortodoncia.webp') center/cover;
+}
+
+.service-hero-overlay.periodoncia {
+    background: url('images/hero-periodoncia.webp') center/cover;
 }
 
 .service-hero-content {
@@ -1753,9 +1786,14 @@ a.service-card:hover .service-link-btn {
 
 /* Responsive for Service Pages */
 @media (max-width: 768px) {
-    .service-intro {
+    .service-intro-content {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
+        gap: 2rem;
+    }
+    
+    .service-intro h2 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
     }
     
     .service-intro-image {
@@ -1763,7 +1801,12 @@ a.service-card:hover .service-link-btn {
     }
     
     .service-intro-image img {
-        height: 300px;
+        height: 250px;
+    }
+    
+    .service-intro-text p {
+        font-size: 1rem;
+        text-align: left;
     }
     
     .service-hero {
